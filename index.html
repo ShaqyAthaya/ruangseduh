@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#1a0e08">
   <meta name="description" content="Ruang Seduh — kopi baik, teman dekat. Jelajahi racikan dan temukan kedai kami.">
   <title>Ruang Seduh: Kopi baik, teman dekat</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -34,6 +35,7 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{font-family:var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit;text-decoration:none}button{font:inherit}svg{display:block}
 a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.skip-link{position:fixed;z-index:20;top:12px;left:12px;padding:10px 16px;border-radius:999px;color:var(--accent-ink);background:var(--khaki-beige);transform:translateY(-180%);transition:transform .2s ease}.skip-link:focus{transform:none}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-stopped{overflow:hidden}
 .js [data-reveal]{opacity:1;transform:none}
 .js [data-reveal].in{animation:reveal-in .7s cubic-bezier(.22,.7,.2,1) both;animation-delay:var(--rd,0ms)}
@@ -50,9 +52,10 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .btn-outline{color:var(--ink);background:var(--shade-soft);border-color:var(--line-strong);backdrop-filter:blur(10px)}.btn-outline:hover{background:var(--glass);transform:translateY(-2px)}
 .btn-ghost{color:var(--ink);background:var(--wash);border-color:var(--line-strong);padding:9px 18px}.btn-ghost:hover{background:var(--line)}
 .hero{min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(125% 62% at 50% -10%,var(--shade) 0%,var(--shade-soft) 44%,transparent 68%)}
-.nav{width:100%;max-width:var(--maxw);margin:0 auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:30px}
-.brand{display:inline-flex;align-items:center;gap:10px;font-size:19px;font-weight:800;letter-spacing:-.03em}.brand-mark{display:grid;place-items:center;width:33px;height:33px;border:1px solid var(--accent-line);border-radius:50%;font-family:var(--display);font-size:14px;color:var(--accent-text)}.brand-light{font-weight:400}
-.nav-links{display:flex;gap:30px;color:var(--muted);font-size:14.5px}.nav-links a{transition:color .2s ease}.nav-links a:hover{color:var(--ink)}
+.nav{position:relative;z-index:6;width:100%;max-width:var(--maxw);margin:0 auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:19px;font-weight:800;letter-spacing:-.03em}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--accent-line);border-radius:50%;color:var(--accent-text);background:var(--accent-wash)}.brand-mark svg{width:21px;height:21px}.brand-light{font-weight:400}
+.nav-links{display:flex;gap:30px;color:var(--muted);font-size:14.5px}.nav-links a{position:relative;transition:color .2s ease}.nav-links a:hover,.nav-links a[aria-current="location"]{color:var(--ink)}.nav-links a[aria-current="location"]:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:1px;background:var(--accent-text)}
+.mobile-toggle{display:none;width:44px;height:44px;padding:0;border:1px solid var(--line-strong);border-radius:50%;color:var(--ink);background:var(--wash);cursor:pointer}.mobile-toggle span,.mobile-toggle:before,.mobile-toggle:after{content:"";display:block;width:18px;height:1px;margin:5px auto;background:currentColor;transition:transform .2s ease,opacity .2s ease}.mobile-toggle[aria-expanded="true"] span{opacity:0}.mobile-toggle[aria-expanded="true"]:before{transform:translateY(6px) rotate(45deg)}.mobile-toggle[aria-expanded="true"]:after{transform:translateY(-6px) rotate(-45deg)}
 .hero-inner{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:50px 24px;text-align:center;transform:translateY(-8vh)}
 .hero-title{max-width:14ch;font-family:var(--display);font-size:clamp(43px,6vw,74px);font-weight:600;line-height:1.02;letter-spacing:-.045em;text-shadow:0 2px 50px var(--shade);overflow-wrap:break-word;min-width:0;text-wrap:balance}
 .hero-title .accent{color:var(--accent-text)}.hero-sub{margin-top:24px;max-width:590px;color:var(--muted);font-size:clamp(16px,2vw,19px);line-height:1.6;text-shadow:0 1px 24px var(--shade)}
@@ -68,23 +71,26 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .dash-menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.dash-item{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--wash)}.dash-item strong,.dash-item span{display:block}.dash-item strong{font-size:14px}.dash-item span{margin-top:5px;color:var(--muted);font-size:12px}
 .stats{margin-top:clamp(56px,8vw,96px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.stat{text-align:center;padding:30px 18px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px)}.stat-value{font-family:var(--display);font-size:clamp(30px,4vw,44px);font-weight:600;color:var(--accent-text);font-variant-numeric:tabular-nums}.stat-label{margin-top:8px;color:var(--muted);font-size:14px;line-height:1.5}
+.location-grid,.journal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.location-card,.journal-card{padding:28px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px)}.location-city,.journal-meta{display:block;margin-bottom:15px;color:var(--accent-text);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.location-card h3,.journal-card h3{font-family:var(--display);font-size:22px;font-weight:600}.location-card address,.journal-card p{margin-top:12px;color:var(--muted);font-size:15px;font-style:normal;line-height:1.65}.location-hours{display:block;margin-top:14px;color:var(--muted-2);font-size:13px}.location-card .btn{width:100%;margin-top:24px}.journal-card{min-height:250px;display:flex;flex-direction:column}.journal-card p{margin-bottom:22px}.journal-card a{margin-top:auto;color:var(--accent-text);font-size:14px;font-weight:700}.journal-card a:hover{text-decoration:underline;text-underline-offset:4px}
 .cta-card{max-width:760px;margin:0 auto;padding:clamp(48px,7vw,80px) clamp(28px,5vw,64px);text-align:center;border-radius:var(--radius-lg);background:radial-gradient(120% 140% at 50% 0%,var(--green-wash),transparent 55%),var(--glass-2);border:1px solid var(--line-strong);box-shadow:var(--shadow);backdrop-filter:blur(18px)}.cta-card p{max-width:560px;margin:20px auto 34px;color:var(--muted);font-size:17px;line-height:1.7}.cta-card .hero-actions{margin-top:0}
 .footer{display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap;margin-top:clamp(64px,9vw,110px);padding-top:48px;border-top:1px solid var(--line)}.footer-brand{max-width:310px}.footer-brand p{margin-top:18px;color:var(--muted);line-height:1.7}.footer-brand>a:last-child{display:inline-block;margin-top:15px;color:var(--accent-text);font-size:14px}.footer-cols{display:grid;grid-template-columns:repeat(3,minmax(100px,1fr));gap:clamp(30px,5vw,64px)}.footer-col{display:flex;flex-direction:column;gap:13px}.footer-col h3{color:var(--muted-2);font-size:12px;font-weight:600}.footer-col a{color:var(--muted);font-size:14px;transition:color .2s ease}.footer-col a:hover{color:var(--ink)}.copyright{text-align:center;margin-top:56px;color:var(--muted-2);font-size:13px}
-@media(max-width:980px){.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.showcase-grid{grid-template-columns:1fr}.showcase-copy{text-align:center;max-width:680px;margin:0 auto}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:720px){.nav-links{display:none}.nav{padding:18px 20px}.section{padding:clamp(64px,16vw,110px) 20px}.hero-inner{transform:translateY(-4vh)}.hero-title{font-size:clamp(42px,13vw,64px)}.section-head p{font-size:16px}.proof-row i{display:none}}
-@media(max-width:560px){.feature-grid{grid-template-columns:1fr}.dash-menu{grid-template-columns:1fr}.hero-actions{width:100%}.hero-actions .btn{flex:1}.cta-card{padding:40px 22px}.footer{flex-direction:column}.footer-cols{width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}.card{padding:25px}.dash-bars{gap:7px;padding:14px}}
+@media(max-width:980px){.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.showcase-grid{grid-template-columns:1fr}.showcase-copy{text-align:center;max-width:680px;margin:0 auto}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.location-grid,.journal-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.nav>.btn-ghost{display:none}.mobile-toggle{display:block}.nav-links{position:absolute;z-index:5;top:72px;left:20px;right:20px;display:grid;gap:4px;padding:10px;border:1px solid var(--line-strong);border-radius:18px;background:rgba(26,14,8,.96);box-shadow:var(--shadow);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease,visibility .2s}.nav-links.open{opacity:1;visibility:visible;transform:none}.nav-links a{padding:13px 14px;border-radius:10px}.nav-links a:hover,.nav-links a[aria-current="location"]{background:var(--wash)}.nav-links a[aria-current="location"]:after{display:none}.nav{padding:18px 20px}.section{padding:clamp(64px,16vw,110px) 20px}.hero-inner{transform:translateY(-4vh)}.hero-title{font-size:clamp(42px,13vw,64px)}.section-head p{font-size:16px}.proof-row i{display:none}}
+@media(max-width:560px){.feature-grid,.location-grid,.journal-grid{grid-template-columns:1fr}.dash-menu{grid-template-columns:1fr}.hero-actions{width:100%}.hero-actions .btn{flex:1}.cta-card{padding:40px 22px}.footer{flex-direction:column}.footer-cols{width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}.card{padding:25px}.dash-bars{gap:7px;padding:14px}}
 @media(max-width:380px){.stats{grid-template-columns:1fr}.proof-row{gap:13px}.proof-row span{font-size:14px}.brand{font-size:17px}.footer-cols{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js [data-reveal],.js [data-reveal].in{opacity:1;transform:none;animation:none}.dash-bar{animation:none}.btn,.card{transition:none}}
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
   <canvas class="planet-canvas" aria-hidden="true"></canvas>
   <div class="page" id="top">
     <header class="hero">
       <nav class="nav" aria-label="Navigasi utama">
-        <a class="brand" href="#top" aria-label="Ruang Seduh, beranda"><span class="brand-mark">rs.</span><span>ruang<span class="brand-light">seduh</span></span></a>
-        <div class="nav-links"><a href="#cerita">Cerita</a><a href="#menu">Menu</a><a href="#lokasi">Lokasi</a><a href="#jurnal">Jurnal</a></div>
+        <a class="brand" href="#top" aria-label="Ruang Seduh, beranda"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5.5A4.5 4.5 0 0 1 11.5 19h-2A4.5 4.5 0 0 1 5 14.5V9Z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16M4 21h14M8 6c-1-1 .8-1.6 0-3M12 6c-1-1 .8-1.6 0-3"/></svg></span><span>ruang<span class="brand-light">seduh</span></span></a>
+        <div class="nav-links" id="site-nav"><a href="#cerita">Cerita</a><a href="#menu">Menu</a><a href="#lokasi">Lokasi</a><a href="#jurnal">Jurnal</a></div>
         <a class="btn btn-ghost" href="#lokasi">Temukan kedai</a>
+        <button class="mobile-toggle" type="button" aria-label="Buka menu navigasi" aria-controls="site-nav" aria-expanded="false"><span></span></button>
       </nav>
       <div class="hero-inner">
         <h1 class="hero-title" data-reveal style="--rd:60ms">Secangkir kopi,<br><span class="accent">serasa di rumah.</span></h1>
@@ -100,7 +106,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
       </div>
     </header>
 
-    <main>
+    <main id="main">
       <section class="section features" id="menu">
         <div class="section-head">
           <h2 data-reveal>Rasa akrab, diseduh tanpa rumit</h2>
@@ -129,7 +135,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
             <div class="dash-menu"><div class="dash-item"><strong>Kopi Butterscotch</strong><span>Racikan musiman, Rp 28.000</span></div><div class="dash-item"><strong>Seduh Perlahan</strong><span>Cold brew, Rp 26.000</span></div><div class="dash-item"><strong>Duduk bersama</strong><span>Ruang kecil, obrolan panjang</span></div><div class="dash-item"><strong>Bawa pulang</strong><span>Biji kopi dan alat seduh</span></div></div>
           </div>
         </div>
-        <div class="stats" id="lokasi">
+        <div class="stats">
           <div class="stat" data-reveal style="--rd:0ms"><div class="stat-value">2018</div><div class="stat-label">Meja pertama dibuka</div></div>
           <div class="stat" data-reveal style="--rd:80ms"><div class="stat-value">3 kota</div><div class="stat-label">Jakarta, Bandung, Yogyakarta</div></div>
           <div class="stat" data-reveal style="--rd:160ms"><div class="stat-value">08.00</div><div class="stat-label">Buka setiap hari sampai 22.00</div></div>
@@ -137,16 +143,42 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
         </div>
       </section>
 
-      <section class="section cta" id="jurnal">
+      <section class="section locations" id="lokasi">
+        <div class="section-head">
+          <span class="section-label" data-reveal>Temukan ruangmu</span>
+          <h2 data-reveal>Pilih meja terdekat</h2>
+          <p data-reveal style="--rd:120ms">Tiga kota, satu rasa yang akrab. Buka setiap hari pukul 08.00–22.00.</p>
+        </div>
+        <div class="location-grid">
+          <article class="location-card" data-city="Jakarta" data-reveal><span class="location-city">Jakarta</span><h3>Ruang Seduh Cikajang</h3><address>Jl. Cikajang No. 12, Jakarta Selatan</address><span class="location-hours">Setiap hari · 08.00–22.00</span><a class="btn btn-outline" href="https://maps.google.com/?q=coffee+shop+Cikajang+Jakarta" target="_blank" rel="noreferrer">Petunjuk arah</a></article>
+          <article class="location-card" data-city="Bandung" data-reveal style="--rd:100ms"><span class="location-city">Bandung</span><h3>Ruang Seduh Braga</h3><address>Jl. Braga No. 21, Bandung</address><span class="location-hours">Setiap hari · 08.00–22.00</span><a class="btn btn-outline" href="https://maps.google.com/?q=coffee+shop+Braga+Bandung" target="_blank" rel="noreferrer">Petunjuk arah</a></article>
+          <article class="location-card" data-city="Yogyakarta" data-reveal style="--rd:200ms"><span class="location-city">Yogyakarta</span><h3>Ruang Seduh Prawirotaman</h3><address>Jl. Prawirotaman No. 8, Yogyakarta</address><span class="location-hours">Setiap hari · 08.00–22.00</span><a class="btn btn-outline" href="https://maps.google.com/?q=coffee+shop+Prawirotaman+Yogyakarta" target="_blank" rel="noreferrer">Petunjuk arah</a></article>
+        </div>
+      </section>
+
+      <section class="section journal" id="jurnal">
+        <div class="section-head">
+          <span class="section-label" data-reveal>Catatan Ruang Seduh</span>
+          <h2 data-reveal>Cerita di balik seduhan</h2>
+          <p data-reveal style="--rd:120ms">Catatan singkat tentang biji Nusantara, cara menyeduh, dan orang-orang di balik meja.</p>
+        </div>
+        <div class="journal-grid">
+          <article class="journal-card" id="jurnal-biji" data-reveal><span class="journal-meta">Biji kopi · 5 menit</span><h3>Mengenal karakter kopi Gayo</h3><p>Catatan rasa, ketinggian kebun, dan alasan biji Gayo terasa nyaman untuk seduhan pagi.</p><a href="mailto:halo@ruangseduh.id?subject=Tanya%20tentang%20kopi%20Gayo">Tanya peracik</a></article>
+          <article class="journal-card" id="jurnal-seduh" data-reveal style="--rd:100ms"><span class="journal-meta">Panduan · 4 menit</span><h3>Seduh dingin tanpa terasa tipis</h3><p>Rasio sederhana dan waktu ekstraksi yang pas untuk cold brew bersih di rumah.</p><a href="mailto:halo@ruangseduh.id?subject=Tanya%20tentang%20cold%20brew">Tanya peracik</a></article>
+          <article class="journal-card" id="jurnal-ruang" data-reveal style="--rd:200ms"><span class="journal-meta">Dari kedai · 3 menit</span><h3>Kenapa meja kecil terasa lebih dekat</h3><p>Cerita tentang ruang, obrolan, dan keputusan menjaga kedai tetap hangat serta sederhana.</p><a href="mailto:halo@ruangseduh.id?subject=Cerita%20Ruang%20Seduh">Kirim ceritamu</a></article>
+        </div>
+      </section>
+
+      <section class="section cta" id="kunjungi">
         <div class="cta-card">
           <h2 data-reveal style="--rd:60ms">Mampir sebentar, tinggal lebih lama</h2>
           <p data-reveal style="--rd:220ms">Pilih kota, duduk bersama, atau bawa pulang racikan hangat untuk melanjutkan hari.</p>
           <div class="hero-actions" data-reveal style="--rd:300ms"><a class="btn btn-primary" href="https://maps.google.com/?q=Ruang+Seduh+coffee" target="_blank" rel="noreferrer">Petunjuk arah <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a class="btn btn-outline" href="mailto:halo@ruangseduh.id">Sapa kami</a></div>
         </div>
         <footer class="footer">
-          <div class="footer-brand"><a class="brand" href="#top"><span class="brand-mark">rs.</span><span>ruang<span class="brand-light">seduh</span></span></a><p>Kopi baik, teman dekat. Diseduh dengan hati di Indonesia.</p><a href="mailto:halo@ruangseduh.id">halo@ruangseduh.id</a></div>
+          <div class="footer-brand"><a class="brand" href="#top" aria-label="Ruang Seduh, kembali ke atas"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5.5A4.5 4.5 0 0 1 11.5 19h-2A4.5 4.5 0 0 1 5 14.5V9Z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16M4 21h14M8 6c-1-1 .8-1.6 0-3M12 6c-1-1 .8-1.6 0-3"/></svg></span><span>ruang<span class="brand-light">seduh</span></span></a><p>Kopi baik, teman dekat. Diseduh dengan hati di Indonesia.</p><a href="mailto:halo@ruangseduh.id">halo@ruangseduh.id</a></div>
           <div class="footer-cols">
-            <div class="footer-col"><h3>Jelajahi</h3><a href="#cerita">Cerita</a><a href="#menu">Menu</a><a href="#lokasi">Lokasi</a></div>
+            <div class="footer-col"><h3>Jelajahi</h3><a href="#cerita">Cerita</a><a href="#menu">Menu</a><a href="#lokasi">Lokasi</a><a href="#jurnal">Jurnal</a></div>
             <div class="footer-col"><h3>Pesan</h3><a href="https://gofood.co.id" target="_blank" rel="noreferrer">GoFood</a><a href="https://food.grab.com" target="_blank" rel="noreferrer">GrabFood</a><a href="https://shopee.co.id/makanan-minuman" target="_blank" rel="noreferrer">ShopeeFood</a></div>
             <div class="footer-col"><h3>Ikuti</h3><a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a><a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://youtube.com" target="_blank" rel="noreferrer">YouTube</a></div>
           </div>
@@ -156,6 +188,45 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     </main>
   </div>
 
+  <script>
+  (() => {
+    const toggle = document.querySelector('.mobile-toggle');
+    const nav = document.querySelector('#site-nav');
+    const navLinks = [...document.querySelectorAll('#site-nav a')];
+    const closeMenu = () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Buka menu navigasi');
+    };
+    toggle.addEventListener('click', () => {
+      const open = !nav.classList.contains('open');
+      nav.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+    });
+    navLinks.forEach(link => link.addEventListener('click', closeMenu));
+    document.addEventListener('click', event => {
+      if (!nav.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && nav.classList.contains('open')) {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+    matchMedia('(min-width:721px)').addEventListener('change', event => {
+      if (event.matches) closeMenu();
+    });
+
+    const sections = navLinks.map(link => document.querySelector(link.hash)).filter(Boolean);
+    const activeObserver = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      navLinks.forEach(link => link.toggleAttribute('aria-current', link.hash === `#${visible.target.id}`));
+    }, { rootMargin: '-25% 0px -55%', threshold: [0, .25, .6] });
+    sections.forEach(section => activeObserver.observe(section));
+  })();
+  </script>
   <script type="module">
 const moduleNames=['three','three/examples/jsm/postprocessing/EffectComposer.js','three/examples/jsm/postprocessing/RenderPass.js','three/examples/jsm/postprocessing/UnrealBloomPass.js','three/examples/jsm/postprocessing/ShaderPass.js','three/examples/jsm/shaders/GammaCorrectionShader.js','three/examples/jsm/shaders/CopyShader.js','three/examples/jsm/loaders/GLTFLoader.js','three/examples/jsm/loaders/DRACOLoader.js','three/examples/jsm/controls/OrbitControls.js','https://unpkg.com/lenis@1.3.23/dist/lenis.mjs'];
 const [THREE,{EffectComposer},{RenderPass},{UnrealBloomPass},{ShaderPass},{GammaCorrectionShader},{CopyShader},{GLTFLoader},{DRACOLoader},{OrbitControls},{default:Lenis}]=await Promise.all(moduleNames.map(name=>import(/* @vite-ignore */name)));
@@ -193,7 +264,7 @@ const torusComposer=new EffectComposer(renderer);torusComposer.renderToScreen=fa
 const bloomComposer=new EffectComposer(renderer);bloomComposer.renderToScreen=false;bloomComposer.addPass(new RenderPass(scene,camera));bloomComposer.addPass(new UnrealBloomPass(new THREE.Vector2(w,h),.5,.6,0));bloomComposer.addPass(new ShaderPass(GammaCorrectionShader));
 const finalComposer=new EffectComposer(renderer);finalComposer.addPass(new RenderPass(scene,camera));const finalPass=new ShaderPass(FinalPass);finalPass.uniforms.bloomTexture.value=bloomComposer.renderTarget1.texture;finalPass.uniforms.torusTexture.value=torusComposer.renderTarget1.texture;finalComposer.addPass(finalPass);
 [torusComposer,bloomComposer,finalComposer].forEach(composer=>{composer.setPixelRatio(renderRatio);composer.setSize(w,h)});
-const STOPS_X=[{p:0,v:0},{p:.32,v:-3.1},{p:.64,v:3.2},{p:1,v:0}],STOPS_Y=[{p:0,v:-2.55},{p:.32,v:.55},{p:.64,v:.45},{p:1,v:.15}],STOPS_S=[{p:0,v:1.12},{p:.32,v:.78},{p:.64,v:.72},{p:1,v:.86}];
+const STOPS_X=[{p:0,v:0},{p:.32,v:-3.1},{p:.64,v:3.2},{p:.8,v:2.8},{p:.94,v:-3.2},{p:1,v:-2.4}],STOPS_Y=[{p:0,v:-2.55},{p:.32,v:.55},{p:.64,v:.45},{p:.8,v:-1.55},{p:.94,v:.2},{p:1,v:.05}],STOPS_S=[{p:0,v:1.12},{p:.32,v:.78},{p:.64,v:.72},{p:.8,v:.68},{p:.94,v:.72},{p:1,v:.78}];
 const worldGroup=new THREE.Group(),planetGroup=new THREE.Group(),cloudGroup=new THREE.Group();planetGroup.rotation.x=.38;planetGroup.rotation.z=-.08;cloudGroup.visible=false;worldGroup.add(planetGroup,cloudGroup);worldGroup.position.set(STOPS_X[0].v,STOPS_Y[0].v,0);worldGroup.scale.setScalar(STOPS_S[0].v);scene.add(worldGroup);
 const glowMat=new THREE.ShaderMaterial({transparent:true,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uGlow:{value:hexToVec3(CONFIG.glowColor)},uIntensity:{value:CONFIG.glowIntensity}},vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,fragmentShader:`uniform vec3 uGlow;uniform float uIntensity;varying vec2 vUv;void main(){float d=length(vUv-.5)*2.;float a=pow(clamp(1.-d,0.,1.),2.2);gl_FragColor=vec4(uGlow*a*uIntensity,a);}`});
 const glowMesh=new THREE.Mesh(new THREE.PlaneGeometry(2,2),glowMat);glowMesh.scale.setScalar(CONFIG.planetRadius*1.75);glowMesh.layers.set(LAYERS.BLOOM_SCENE);glowMesh.visible=false;worldGroup.add(glowMesh);
